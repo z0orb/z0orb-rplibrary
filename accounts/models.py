@@ -10,6 +10,7 @@ class User(AbstractUser, TimeStampedModel):
     
 
     email = models.EmailField(unique=True)
+    nrp = models.CharField(max_length=12, blank=True, null=True)
     role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='User')
     profile_picture = models.ImageField(upload_to='profiles/', null=True, blank=True)
 
